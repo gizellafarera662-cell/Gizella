@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -47,7 +48,7 @@
             color: inherit;
         }
 
-        /* ================= GLOBAL ANIMATED BACKGROUND (SELURUH HALAMAN) ================= */
+        /* GLOBAL BACKGROUND */
         .global-bg {
             position: fixed;
             inset: 0;
@@ -57,12 +58,11 @@
             pointer-events: none;
         }
 
-        /* Pola Grid Teknologi di Seluruh Latar Belakang */
         .grid-overlay {
             position: fixed;
             inset: 0;
             z-index: -1;
-            background-image: 
+            background-image:
                 linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
             background-size: 45px 45px;
@@ -110,7 +110,7 @@
             100% { transform: translate(-30px, 40px) scale(0.95); }
         }
 
-        /* ================= SCROLL PROGRESS BAR ================= */
+        /* SCROLL PROGRESS */
         .scroll-bar {
             position: fixed;
             top: 0;
@@ -121,7 +121,7 @@
             z-index: 2000;
         }
 
-        /* ================= FLOATING DARK GLASS NAVBAR ================= */
+        /* NAVBAR */
         .nav-wrapper {
             position: sticky;
             top: 18px;
@@ -197,7 +197,7 @@
             cursor: pointer;
         }
 
-        /* ================= HERO SECTION ================= */
+        /* HERO SECTION */
         .hero {
             max-width: 1120px;
             margin: 70px auto 110px;
@@ -325,7 +325,6 @@
             transform: translateY(-3px);
         }
 
-        /* Foto Profil Oval Vertikal (Tetap Seperti Sebelumnya + Glow) */
         .hero-image-wrapper {
             display: flex;
             justify-content: center;
@@ -371,7 +370,7 @@
             object-fit: cover;
         }
 
-        /* ================= GENERAL SECTION ================= */
+        /* GENERAL SECTION */
         .section {
             max-width: 1120px;
             margin: 0 auto 110px;
@@ -406,7 +405,7 @@
             margin-top: 8px;
         }
 
-        /* ================= ABOUT BENTO GRID ================= */
+        /* ABOUT SECTION */
         .bento-about {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -511,7 +510,7 @@
             color: white;
         }
 
-        /* ================= EDUCATION INTERACTIVE CARDS ================= */
+        /* EDUCATION */
         .edu-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -578,7 +577,7 @@
             color: var(--text-muted);
         }
 
-        /* ================= SKILLS WITH ANIMATED BARS ================= */
+        /* SKILLS */
         .skills-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -662,7 +661,64 @@
             box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
         }
 
-        /* ================= ACHIEVEMENTS ================= */
+        /* LANGUAGE SKILLS */
+        .language-box {
+            grid-column: 1 / -1;
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 34px;
+            transition: all 0.3s ease;
+        }
+
+        .language-box:hover {
+            border-color: var(--border-glow);
+        }
+
+        .language-box h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .language-item {
+            margin-bottom: 22px;
+        }
+
+        .language-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .language-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .language-info span:last-child {
+            color: var(--accent-light);
+        }
+
+        .language-track {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .language-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa, #fcd34d);
+            border-radius: 20px;
+            transition: width 1.4s ease;
+        }
+
+        /* ACHIEVEMENTS */
         .ach-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -712,7 +768,7 @@
             color: var(--text-muted);
         }
 
-        /* ================= CONTACT CARD WITH COPY FEATURE ================= */
+        /* CONTACT */
         .contact-box {
             background: var(--bg-card);
             backdrop-filter: blur(16px);
@@ -805,7 +861,7 @@
             resize: vertical;
         }
 
-        /* ================= SCROLL REVEAL ================= */
+        /* SCROLL REVEAL */
         .reveal {
             opacity: 0;
             transform: translateY(30px);
@@ -817,7 +873,7 @@
             transform: translateY(0);
         }
 
-        /* ================= FOOTER ================= */
+        /* FOOTER */
         footer {
             text-align: center;
             padding: 35px 20px 50px;
@@ -831,9 +887,12 @@
             font-weight: 700;
         }
 
-        /* ================= RESPONSIVE ================= */
+        /* RESPONSIVE */
         @media (max-width: 900px) {
-            .menu-toggle { display: block; }
+            .menu-toggle {
+                display: block;
+            }
+
             .nav-links {
                 display: none;
                 position: absolute;
@@ -847,46 +906,72 @@
                 border-radius: 24px;
                 text-align: center;
             }
-            .nav-links.active { display: flex; }
+
+            .nav-links.active {
+                display: flex;
+            }
 
             .hero {
                 grid-template-columns: 1fr;
                 text-align: center;
                 margin-top: 40px;
             }
-            .hero-meta, .hero-buttons { justify-content: center; }
-            .hero-image { margin: auto; }
 
-            .bento-about, .bio-grid, .edu-grid, .skills-grid, .ach-grid, .contact-box {
+            .hero-meta,
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                margin: auto;
+            }
+
+            .bento-about,
+            .bio-grid,
+            .edu-grid,
+            .skills-grid,
+            .ach-grid,
+            .contact-box {
                 grid-template-columns: 1fr;
             }
-            .bento-main, .bio-grid { grid-column: span 1; }
+
+            .bento-main,
+            .bio-grid {
+                grid-column: span 1;
+            }
         }
 
         @media (max-width: 550px) {
-            .hero h1 { font-size: 32px; min-height: 130px; }
-            .contact-box { padding: 28px 20px; }
+            .hero h1 {
+                font-size: 32px;
+                min-height: 130px;
+            }
+
+            .contact-box {
+                padding: 28px 20px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- GLOBAL ANIMATED BACKGROUND UNTUK SEMUA HALAMAN -->
+    <!-- BACKGROUND -->
     <div class="global-bg">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
         <div class="orb orb-3"></div>
     </div>
-    <div class="grid-overlay"></div>
 
-    <!-- SCROLL PROGRESS LINE -->
+    <div class="grid-overlay"></div>
     <div class="scroll-bar" id="scrollBar"></div>
 
     <!-- NAVBAR -->
     <div class="nav-wrapper">
         <nav>
-            <a href="#home" class="logo">Gizella Farera. AP</span></a>
+            <a href="#home" class="logo">Gizella Farera. AP</a>
             <button class="menu-toggle" id="menuToggle">☰</button>
+
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
@@ -898,7 +983,7 @@
         </nav>
     </div>
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero" id="home">
         <div>
             <div class="status-pill">
@@ -925,12 +1010,12 @@
 
         <div class="hero-image-wrapper">
             <div class="hero-image">
-                <img src="myphoto.jpg" alt="Gizella Farera. AP">
+                <img src="myphoto.jpg" alt="Gizella Farera AP">
             </div>
         </div>
     </section>
 
-    <!-- ABOUT BENTO SECTION -->
+    <!-- ABOUT -->
     <section class="section reveal" id="about">
         <div class="section-header">
             <span class="section-label">Get To Know Me</span>
@@ -956,6 +1041,7 @@
                         Seorang pembelajar yang bersemangat dan percaya bahwa pengetahuan, kreativitas, serta konsistensi adalah kunci utama untuk pertumbuhan diri.
                     </p>
                 </div>
+
                 <div style="margin-top: 20px; font-size: 13px; font-weight: 700; color: #fcd34d;">
                     #TechEnthusiast #ContinuousLearning
                 </div>
@@ -966,22 +1052,27 @@
                     <div class="bio-icon">👤</div>
                     <div><small>Full Name</small><strong>Gizella Farera AP</strong></div>
                 </div>
+
                 <div class="bio-item">
                     <div class="bio-icon">🎂</div>
                     <div><small>Birthday</small><strong>3 Januari 2008</strong></div>
                 </div>
+
                 <div class="bio-item">
                     <div class="bio-icon">📍</div>
                     <div><small>Location</small><strong>Bengkulu, Indonesia</strong></div>
                 </div>
+
                 <div class="bio-item">
                     <div class="bio-icon">🇮🇩</div>
                     <div><small>Nationality</small><strong>Indonesian</strong></div>
                 </div>
+
                 <div class="bio-item">
                     <div class="bio-icon">💻</div>
                     <div><small>Major</small><strong>Information Systems</strong></div>
                 </div>
+
                 <div class="bio-item">
                     <div class="bio-icon">🎓</div>
                     <div><small>Status</small><strong>Active Student</strong></div>
@@ -990,7 +1081,7 @@
         </div>
     </section>
 
-    <!-- EDUCATION SECTION -->
+    <!-- EDUCATION -->
     <section class="section reveal" id="education">
         <div class="section-header">
             <span class="section-label">Academic Journey</span>
@@ -1029,7 +1120,7 @@
         </div>
     </section>
 
-    <!-- SKILLS SECTION -->
+    <!-- SKILLS -->
     <section class="section reveal" id="skills">
         <div class="section-header">
             <span class="section-label">Capabilities</span>
@@ -1038,32 +1129,56 @@
         </div>
 
         <div class="skills-grid">
+
+            <!-- TECHNICAL SKILLS -->
             <div class="skill-box">
                 <h3>⚡ Technical Skills</h3>
 
                 <div class="skill-row">
-                    <div class="skill-label"><span>Microsoft Word</span><span>80%</span></div>
-                    <div class="track"><div class="fill" data-width="80%"></div></div>
+                    <div class="skill-label">
+                        <span>Microsoft Word</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="track">
+                        <div class="fill" data-width="80%"></div>
+                    </div>
                 </div>
 
                 <div class="skill-row">
-                    <div class="skill-label"><span>Microsoft Excel</span><span>80%</span></div>
-                    <div class="track"><div class="fill" data-width="80%"></div></div>
+                    <div class="skill-label">
+                        <span>Microsoft Excel</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="track">
+                        <div class="fill" data-width="80%"></div>
+                    </div>
                 </div>
 
                 <div class="skill-row">
-                    <div class="skill-label"><span>HTML & CSS</span><span>70%</span></div>
-                    <div class="track"><div class="fill" data-width="70%"></div></div>
+                    <div class="skill-label">
+                        <span>HTML & CSS</span>
+                        <span>70%</span>
+                    </div>
+                    <div class="track">
+                        <div class="fill" data-width="70%"></div>
+                    </div>
                 </div>
 
                 <div class="skill-row">
-                    <div class="skill-label"><span>Microsoft PowerPoint</span><span>50%</span></div>
-                    <div class="track"><div class="fill" data-width="50%"></div></div>
+                    <div class="skill-label">
+                        <span>Microsoft PowerPoint</span>
+                        <span>50%</span>
+                    </div>
+                    <div class="track">
+                        <div class="fill" data-width="50%"></div>
+                    </div>
                 </div>
             </div>
 
+            <!-- SOFT SKILLS -->
             <div class="skill-box">
                 <h3>🌟 Soft Skills</h3>
+
                 <div class="tags-wrap">
                     <span class="skill-pill">Komunikasi Efektif</span>
                     <span class="skill-pill">Kerja Sama Tim</span>
@@ -1075,10 +1190,38 @@
                     <span class="skill-pill">Tanggung Jawab</span>
                 </div>
             </div>
+
+            <!-- LANGUAGE SKILLS -->
+            <div class="language-box">
+                <h3>🌐 Languages – Bahasa yang Dikuasai</h3>
+
+                <div class="language-item">
+                    <div class="language-info">
+                        <span>Bahasa Indonesia</span>
+                        <span>Native</span>
+                    </div>
+
+                    <div class="language-track">
+                        <div class="language-fill" data-width="100%"></div>
+                    </div>
+                </div>
+
+                <div class="language-item">
+                    <div class="language-info">
+                        <span>English</span>
+                        <span>Basic</span>
+                    </div>
+
+                    <div class="language-track">
+                        <div class="language-fill" data-width="40%"></div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <!-- ACHIEVEMENTS SECTION -->
+    <!-- ACHIEVEMENTS -->
     <section class="section reveal" id="achievements">
         <div class="section-header">
             <span class="section-label">Honors & Awards</span>
@@ -1105,7 +1248,7 @@
         </div>
     </section>
 
-    <!-- CONTACT SECTION -->
+    <!-- CONTACT -->
     <section class="section reveal" id="contact">
         <div class="section-header">
             <span class="section-label">Get In Touch</span>
@@ -1122,9 +1265,18 @@
                     <span>📧 gizellafarera662@gmail.com</span>
                     <button class="copy-btn" onclick="copyEmail(this)">Salin</button>
                 </div>
-                <div class="c-item"><span>📱 0821-8458-5933</span></div>
-                <div class="c-item"><span>📍 Bengkulu, Indonesia</span></div>
-                <div class="c-item"><span>💼 linkedin.com/in/gizell</span></div>
+
+                <div class="c-item">
+                    <span>📱 0821-8458-5933</span>
+                </div>
+
+                <div class="c-item">
+                    <span>📍 Bengkulu, Indonesia</span>
+                </div>
+
+                <div class="c-item">
+                    <span>💼 linkedin.com/in/gizell</span>
+                </div>
             </div>
 
             <form class="c-form" id="contactForm">
@@ -1132,6 +1284,7 @@
                 <input type="email" id="senderEmail" placeholder="Email Anda" required>
                 <input type="text" id="subject" placeholder="Subjek Pesan" required>
                 <textarea id="message" placeholder="Tulis pesan Anda di sini..." required></textarea>
+
                 <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
                     Kirim Pesan 🚀
                 </button>
@@ -1144,10 +1297,12 @@
         <p>© 2026 <span>Gizella Farera AP</span>. Designed with modern dark aesthetics.</p>
     </footer>
 
+    <!-- JAVASCRIPT -->
     <script>
-        // 1. Animasi Teks Mengetik Berulang untuk Nama Besar
+        // Animasi teks mengetik
         const nameText = "Gizella Farera AP";
         const typingEl = document.getElementById("typing-name");
+
         let idx = 0;
         let isDeleting = false;
 
@@ -1155,58 +1310,67 @@
             if (!isDeleting) {
                 typingEl.textContent = nameText.substring(0, idx + 1);
                 idx++;
+
                 if (idx === nameText.length) {
                     isDeleting = true;
-                    setTimeout(loopTyping, 2200); // Jeda saat teks lengkap
+                    setTimeout(loopTyping, 2200);
                     return;
                 }
             } else {
                 typingEl.textContent = nameText.substring(0, idx - 1);
                 idx--;
+
                 if (idx === 0) {
                     isDeleting = false;
                 }
             }
+
             setTimeout(loopTyping, isDeleting ? 55 : 110);
         }
+
         loopTyping();
 
-        // 2. Scroll Progress Bar & Scroll Reveal Animation
-        const skillFills = document.querySelectorAll(".fill");
+        // Scroll progress dan animasi skill
+        const skillFills = document.querySelectorAll(".fill, .language-fill");
         let skillsAnimated = false;
 
         function handleScroll() {
-            // Update progress bar atas
             const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
             const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            document.getElementById("scrollBar").style.width = ((scrollTop / scrollHeight) * 100) + "%";
 
-            // Munculkan elemen saat di-scroll
+            document.getElementById("scrollBar").style.width =
+                ((scrollTop / scrollHeight) * 100) + "%";
+
             document.querySelectorAll(".reveal").forEach(el => {
                 const top = el.getBoundingClientRect().top;
+
                 if (top < window.innerHeight - 80) {
                     el.classList.add("active");
                 }
             });
 
-            // Animasi bar skill saat bagian Skills terlihat
             const skillsSection = document.getElementById("skills");
+
             if (!skillsAnimated && skillsSection.getBoundingClientRect().top < window.innerHeight - 100) {
                 skillFills.forEach(bar => {
                     bar.style.width = bar.getAttribute("data-width");
                 });
+
                 skillsAnimated = true;
             }
         }
+
         window.addEventListener("scroll", handleScroll);
         handleScroll();
 
-        // 3. Tombol Salin Email Cepat
+        // Tombol salin email
         function copyEmail(btn) {
             navigator.clipboard.writeText("gizellafarera662@gmail.com");
+
             btn.textContent = "Tersalin! ✓";
             btn.style.background = "#10b981";
             btn.style.color = "white";
+
             setTimeout(() => {
                 btn.textContent = "Salin";
                 btn.style.background = "";
@@ -1214,13 +1378,15 @@
             }, 2000);
         }
 
-        // 4. Mobile Menu Toggle
+        // Mobile menu
         const menuToggle = document.getElementById("menuToggle");
         const navLinks = document.getElementById("navLinks");
 
         menuToggle.addEventListener("click", () => {
             navLinks.classList.toggle("active");
-            menuToggle.textContent = navLinks.classList.contains("active") ? "✕" : "☰";
+
+            menuToggle.textContent =
+                navLinks.classList.contains("active") ? "✕" : "☰";
         });
 
         document.querySelectorAll(".nav-links a").forEach(link => {
@@ -1230,17 +1396,21 @@
             });
         });
 
-        // 5. Form Kontak Mailto
+        // Form kontak
         document.getElementById("contactForm").addEventListener("submit", function(e) {
             e.preventDefault();
+
             const name = document.getElementById("senderName").value;
             const email = document.getElementById("senderEmail").value;
             const subject = document.getElementById("subject").value;
             const message = document.getElementById("message").value;
 
             const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
-            window.location.href = `mailto:gizellafarera662@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            window.location.href =
+                `mailto:gizellafarera662@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         });
     </script>
+
 </body>
 </html>
